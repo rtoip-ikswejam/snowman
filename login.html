@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — Bałwan vs Grinch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body { margin:0; background:#fff; color:#000; font-family:'Silkscreen', monospace; }
+    .login { min-height:100vh; display:grid; place-items:center; }
+    .panel { border:1px solid #000; background:#fff; padding:16px 20px; width:320px; display:grid; gap:10px; justify-items:center; }
+    .anim { display:grid; place-items:center; margin-bottom:14px; }
+    /* Scale animation to exactly 100px high; keep aspect ratio; NO border */
+    .anim img { image-rendering: pixelated; image-rendering: crisp-edges; height:100px; width:auto; border:none; outline:none; box-shadow:none; }
+    h1 { font-size:18px; margin:0; }
+    label { font-size:14px; }
+    input[type=password] { width:100%; border:1px solid #000; padding:6px 8px; font-family:'Silkscreen', monospace; font-size:14px; color:#000; background:#fff; }
+    button { font-family:'Silkscreen', monospace; font-size:14px; border:1px solid #000; background:#fff; color:#000; padding:8px 16px; }
+    .msg { font-size:12px; color:#c00; min-height:16px; }
+  </style>
+</head>
+<body>
+  <div class="login">
+    <div class="panel">
+      <div class="anim">
+        <img src="grinch_ani.gif" alt="Grinch animation" />
+      </div>
+      <h1>Wpisz hasło</h1>
+      <label for="login_pass">Password</label>
+      <input id="login_pass" type="password" autocomplete="current-password" />
+      <div class="msg" id="login_msg"></div>
+      <button id="login_btn">Zaloguj</button>
+    </div>
+  </div>
+  <script>
+    (function(){
+      const PASS_HASH_HEX = 'f29dc63177aefc750264004ad422bb9329a39b173971fde5fb8f30a01fe29949';
+      const toHex = (buf) => Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+      async function sha256(str){
+        const enc = new TextEncoder();
+        const data = enc.encode(str);
+        const digest = await crypto.subtle.digest('SHA-256', data);
+        return toHex(digest);
+      }
+      async function check(){
+        const pass = document.getElementById('login_pass').value || '';
+        const msg  = document.getElementById('login_msg');
+        try{
+          const h = await sha256(pass);
+          if(h === PASS_HASH_HEX){
+            window.location.href = 'index.html';
+          } else {
+            msg.textContent = 'Błędne hasło';
+          }
+        }catch(e){ msg.textContent = 'Błąd przeglądarki'; }
+      }
+      document.getElementById('login_btn').addEventListener('click', check);
+      document.getElementById('login_pass').addEventListener('keydown', (e)=>{ if(e.key==='Enter') check(); });
+    })();
+  </script>
+</body>
+</html>

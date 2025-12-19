@@ -1,0 +1,9 @@
+:root { --pixel-font: 'Silkscreen', monospace; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: #fff; color: #000; }
+.wrap { display: grid; place-items: center; gap: 12px; padding: 14px; }
+#screen { border: 1px solid #000; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.ui { display: grid; justify-items: center; gap: 10px; font-family: var(--pixel-font); }
+button.main { font-family: var(--pixel-font); font-size: 14px; line-height: 1.2; background: #fff; color: #000; border: 1px solid #000; padding: 8px 16px; border-radius: 0; }
+.score #scoreText { font-family: var(--pixel-font); font-size: 16px; letter-spacing: 2px; }
